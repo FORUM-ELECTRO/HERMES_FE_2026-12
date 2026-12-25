@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-label="Example terminal session">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="520" rx="24" fill="url(#bg)"/>
+
+  <!-- window chrome -->
+  <rect x="48" y="40" width="1184" height="440" rx="16" fill="#020617" stroke="#1e293b" stroke-width="2"/>
+  <rect x="48" y="40" width="1184" height="46" rx="16" fill="#0f172a"/>
+  <rect x="48" y="70" width="1184" height="16" fill="#0f172a"/>
+  <circle cx="82" cy="63" r="7" fill="#f87171"/>
+  <circle cx="106" cy="63" r="7" fill="#fbbf24"/>
+  <circle cx="130" cy="63" r="7" fill="#34d399"/>
+  <text x="640" y="68" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">hermes-agent — bitrix24</text>
+
+  <g font-family="Consolas, monospace" font-size="16">
+    <text x="84" y="136" fill="#5eead4">$</text>
+    <text x="108" y="136" fill="#f8fafc">python3 bx24.py profile</text>
+    <text x="108" y="162" fill="#94a3b8">{"result": {"ID": "1", "NAME": "Hermes", "LAST_NAME": "Bot"}}</text>
+
+    <text x="84" y="210" fill="#5eead4">$</text>
+    <text x="108" y="210" fill="#f8fafc">python3 bx24.py crm.deal.list '{"select":["ID","TITLE","STAGE_ID"]}'</text>
+    <text x="108" y="236" fill="#94a3b8">{"result": [{"ID": "42", "TITLE": "Example deal", "STAGE_ID": "NEW"}]}</text>
+
+    <text x="84" y="284" fill="#5eead4">$</text>
+    <text x="108" y="284" fill="#f8fafc">python3 bx24.py crm.deal.add '{"fields":{"TITLE":"New lead"}}'</text>
+    <text x="108" y="310" fill="#94a3b8">{"result": {"ID": "43"}}</text>
+
+    <text x="84" y="358" fill="#5eead4">$</text>
+    <text x="108" y="358" fill="#f8fafc">python3 bx24.py tasks.task.list '{"filter":{"RESPONSIBLE_ID":1}}'</text>
+    <text x="108" y="384" fill="#94a3b8">{"result": {"tasks": [...]}}</text>
+
+    <text x="84" y="432" fill="#5eead4">$</text>
+    <rect x="108" y="418" width="11" height="20" fill="#f8fafc" opacity="0.8"/>
+  </g>
+</svg>

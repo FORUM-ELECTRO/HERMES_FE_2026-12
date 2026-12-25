@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-label="Architecture diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#38bdf8"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="560" rx="24" fill="url(#bg)"/>
+  <text x="64" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#f8fafc">How it works</text>
+  <text x="64" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#94a3b8">Hermes Agent calls a skill script → script calls Bitrix24 REST via incoming webhook</text>
+
+  <!-- Hermes Agent -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="150" width="240" height="170" rx="18" fill="#0f172a" stroke="#5eead4" stroke-width="2"/>
+  </g>
+  <text x="184" y="190" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#5eead4">Hermes Agent</text>
+  <text x="184" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#cbd5e1">LLM provider</text>
+  <text x="184" y="244" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#94a3b8">(e.g. DeepSeek API)</text>
+  <text x="184" y="282" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">terminal tool</text>
+
+  <!-- Skill -->
+  <g filter="url(#shadow)">
+    <rect x="380" y="150" width="260" height="170" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  </g>
+  <text x="510" y="190" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#38bdf8">Skill: bitrix24</text>
+  <text x="510" y="224" text-anchor="middle" font-family="Python, Consolas, monospace" font-size="13" fill="#cbd5e1">SKILL.md</text>
+  <text x="510" y="248" text-anchor="middle" font-family="Python, Consolas, monospace" font-size="13" fill="#cbd5e1">scripts/bx24.py</text>
+  <text x="510" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">JSON params → method.json</text>
+
+  <!-- Webhook -->
+  <g filter="url(#shadow)">
+    <rect x="716" y="150" width="220" height="170" rx="18" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  </g>
+  <text x="826" y="190" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#a78bfa">Incoming Webhook</text>
+  <text x="826" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#cbd5e1">HTTPS + secret token</text>
+  <text x="826" y="250" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#cbd5e1">BX24_WEBHOOK_URL</text>
+  <text x="826" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">env only, never committed</text>
+
+  <!-- Bitrix24 -->
+  <g filter="url(#shadow)">
+    <rect x="1012" y="150" width="204" height="170" rx="18" fill="#0f172a" stroke="#f472b6" stroke-width="2"/>
+  </g>
+  <text x="1114" y="190" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f472b6">Bitrix24</text>
+  <text x="1114" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#cbd5e1">CRM · Tasks · Users</text>
+  <text x="1114" y="246" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#cbd5e1">REST API</text>
+  <text x="1114" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">corporate portal</text>
+
+  <!-- arrows -->
+  <line x1="304" y1="235" x2="378" y2="235" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="640" y1="235" x2="714" y2="235" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="936" y1="235" x2="1010" y2="235" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <text x="341" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">reads skill</text>
+  <text x="677" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">POST</text>
+  <text x="973" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">method.json</text>
+
+  <!-- example request -->
+  <g>
+    <rect x="64" y="372" width="1152" height="140" rx="18" fill="#020617" stroke="#1e293b"/>
+    <text x="92" y="408" font-family="Consolas, monospace" font-size="14" fill="#5eead4">$ python3 bx24.py profile</text>
+    <text x="92" y="436" font-family="Consolas, monospace" font-size="14" fill="#cbd5e1">{"result": {"ID": "1", "NAME": "…", "LAST_NAME": "…"}}</text>
+    <text x="92" y="470" font-family="Consolas, monospace" font-size="14" fill="#5eead4">$ python3 bx24.py crm.deal.list '{"select":["ID","TITLE","STAGE_ID"]}'</text>
+    <text x="92" y="498" font-family="Consolas, monospace" font-size="14" fill="#cbd5e1">{"result": [...]}</text>
+  </g>
+</svg>
