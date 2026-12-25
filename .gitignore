@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+
+# Hermes runtime data / secrets
+sessions/
+memories/
+logs/
+cache/
+backups/
+plugins/
+installs/
+runtime/
+pairing/
+workspace/
+audio_cache/
+image_cache/
+*.db
+*.db-*
+*.sqlite*
+gateway.sock
+config.yaml
+*.pem
+*.key
+__pycache__/
+*.pyc
